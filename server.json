@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/mailpulse-x402",
+  "description": "Email deliverability preflight: recursive SPF 10-lookup trap, 16-selector DKIM, DMARC & copy spam linter.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/mailpulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://mailpulse.psyverse.fun/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mailpulse.psyverse.fun/mcp"
+    }
+  ]
+}

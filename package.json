@@ -1,0 +1,31 @@
+{
+  "name": "mailpulse-x402",
+  "version": "1.0.0",
+  "description": "Email deliverability preflight, recursive RFC 7208 SPF 10-lookup trap detector, 16-selector DKIM prober, DMARC/BIMI auditor, cold-email spam linter, MV3 Chrome Extension & x402/MCP API.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "mailpulse": "./bin/cli.mjs",
+    "mailpulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "email-deliverability",
+    "spf",
+    "dkim",
+    "dmarc",
+    "cold-email",
+    "mcp",
+    "x402",
+    "chrome-extension",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
