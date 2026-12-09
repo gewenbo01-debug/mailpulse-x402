@@ -147,7 +147,7 @@ function layoutHtml({ title, description, canonicalPath = "/", jsonLd = null, bo
     ${body}
     <footer>
       <span>${esc(SERVICE_NAME)} · Deterministic Recursive SPF + 16-Selector DKIM + DMARC Preflight</span>
-      <span><a href="${PAYMENT_PORTAL}">Payment Portal</a> · <a href="${REPO_URL}">GitHub</a> · <a href="${HUB_URL}">Sovereign AI Hub</a></span>
+      <span><a href="${PAYMENT_PORTAL}">Payment Portal</a> · <a href="${REPO_URL}">GitHub</a> · <a href="${HUB_URL}">Sovereign AI Hub</a> · <a href="https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/mailpulse-x402" target="_blank" rel="noopener">Glama MCP Connector</a></span>
     </footer>
   </div>
 </body>
