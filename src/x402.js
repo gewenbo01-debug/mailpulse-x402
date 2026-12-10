@@ -128,10 +128,19 @@ export function extractPaymentHeader(headers, meta = null) {
   }
 }
 
-function normalizePaymentPayload(decodedPayload, requirements) {
+function normalizePaymentPayload(decodedPayload, requirements, version = 2) {
   if (!decodedPayload || typeof decodedPayload !== "object") return decodedPayload;
-  if (decodedPayload.accepted) return decodedPayload;
-  return { ...decodedPayload, accepted: requirements };
+  if (version === 1) return { ...decodedPayload, x402Version: 1 };
+  if (decodedPayload.accepted?.amount) return decodedPayload;
+  return {
+    ...decodedPayload,
+    x402Version: 2,
+    accepted: {
+      ...requirements,
+      ...(decodedPayload.accepted || {}),
+      amount: String(decodedPayload.accepted?.amount || requirements.amount),
+    },
+  };
 }
 
 export async function verifyAndSettleX402(
@@ -141,12 +150,28 @@ export async function verifyAndSettleX402(
   const extracted = extractPaymentHeader(headers);
   if (!extracted) return { ok: false, status: 402, reason: "missing_payment_header" };
 
-  const requirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
-  const paymentPayload = normalizePaymentPayload(extracted.payload, requirements);
+  const v2Requirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
+  const version = Number(extracted.payload?.x402Version || (extracted.payload?.network === "base" ? 1 : 0) || extracted.version || 2);
+  const paymentPayload = normalizePaymentPayload(extracted.payload, v2Requirements, version);
+  const paymentRequirements =
+    version === 1
+      ? {
+          scheme: "exact",
+          network: "base",
+          maxAmountRequired: String(amountAtomic),
+          resource: resourceUrl,
+          description,
+          mimeType: "application/json",
+          payTo: PAY_TO_ADDRESS,
+          maxTimeoutSeconds: 120,
+          asset: BASE_USDC_ADDRESS,
+          extra: { name: "USD Coin", version: "2" },
+        }
+      : v2Requirements;
   const body = {
-    x402Version: paymentPayload?.x402Version || extracted.version || 2,
+    x402Version: version,
     paymentPayload,
-    paymentRequirements: requirements,
+    paymentRequirements,
   };
 
   try {
