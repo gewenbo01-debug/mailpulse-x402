@@ -172,9 +172,7 @@ export async function routeRequest(req, res, deps = {}) {
     }
   }
 
-  if (pathname === "/api/deliverability-audit" && method === "GET") {
-    const domain = query.domain || "resend.com";
-    const check = isSafePublicDomain(domain);
+  if (pathname === "/api/deliverability-audit" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/deliverability-audit`;
     const description = "Full live DNS deliverability audit: recursive SPF, 16-selector DKIM, DMARC & copy spam linter ($0.008 Base USDC)";
     const sig = extractPaymentHeader(req.headers);
@@ -188,6 +186,11 @@ export async function routeRequest(req, res, deps = {}) {
       });
       return sendJson(res, 402, reqBody, { "PAYMENT-REQUIRED": encodeBase64Json(reqBody) }, isHead);
     }
+
+    const bodyParams = rawMethod === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
+    const params = { ...query, ...bodyParams };
+    const domain = params.domain || "resend.com";
+    const check = isSafePublicDomain(domain);
 
     if (!check.ok) {
       return sendJson(res, 400, { error: check.reason }, {}, isHead);
@@ -217,8 +220,8 @@ export async function routeRequest(req, res, deps = {}) {
     }
 
     const report = await auditDomainDeliverability(check.domain, {
-      subject: query.subject,
-      body: query.body,
+      subject: params.subject,
+      body: params.body,
       resolver: deps.resolver,
     });
     const encodedReceipt = encodeBase64Json(settled.settlement || { txHash: settled.txHash });
