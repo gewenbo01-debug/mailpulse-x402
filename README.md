@@ -1,5 +1,7 @@
 # MailPulse x402 · Email Deliverability, SPF 10-Lookup & DKIM Preflight
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-mailpulse-x402-b0a20b7e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-mailpulse-x402-b0a20b7e)
+
 Catch RFC 7208 >10-DNS-lookup SPF PermErrors, missing 2026 DMARC enforcement, unverified DKIM selectors, and outreach spam triggers before emails hit spam.
 
 ## Links
